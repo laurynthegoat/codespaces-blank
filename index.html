@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Are You Smarter Than A 5th Grader?
+        </title>
+        <link rel ="stylesheet" href="styles.css">
+        
+</head>
+<body>
+
+<div class = "container">
+
+<h1 class="title"> Are You Smarter Than A 5th Grader?</h1>
+
+<div class="timer-bar">
+  <span class="timer-label">TIME LEFT:</span>
+  <span id="timer">00:30</span>
+</div>
+
+<div class = QA>
+
+<h3> 5th Grade Math </h3>
+    <p class = "question1"> A triangle has interior angles that measure 45 degrees and 85 degrees. What is the measure of the third angle? </p>
+        <input class="answer-input" placeholder="Take A Guess!">
+<br>
+
+<h3> 5th Grade English </h3>
+    <p class = "question2"> Which sentence correctly uses an apostrophe to show singular possession? </p>
+        <label>
+        <input type="radio" name="answer1" value="Correct"> The dog's bowl was completely empty. </label>
+        <br>
+        <label>
+        <input type="radio" name="answer1" value="Incorrect"> The dogs' bowl was completely empty. </label>
+        <br>
+        <label>
+        <input type="radio" name="answer1" value="Incorrect"> The dogs bowl was completely empty. </label>
+        <br>
+         <label>
+        <input type="radio" name="answer1" value="Incorrect"> The dog's are barking loudly in the yard. </label>
+        <br>
+
+<h3> 5th Grade Science </h3>
+     <p class = "question3"> Which planet is the closest to the Sun in our solar system? </p>
+        <label>
+        <input type="radio" name="answer2" value="Incorrect"> Venus </label>
+        <br>
+        <label>
+        <input type="radio" name="answer2" value="Incorrect"> Earth </label>
+        <br>
+        <label>
+        <input type="radio" name="answer2" value="Correct"> Mercury </label>
+        <br>
+         <label>
+        <input type="radio" name="answer2" value="Incorrect"> Mars </label>
+        <br>
+
+<h3> 5th Grade U.S. History </h3>
+    <p class = "question4"> Thomas Jefferson wrote the U.S. Constitution? </p>
+         <label>
+        <input type="radio" name="answer3" value="Incorrect"> True </label>
+        <br>
+        <label>
+        <input type="radio" name="answer3" value="Correct"> False </label>
+        <br>
+        
+<h3> 5th Grade Physical Education </h3>
+    <p class = "question5"> Which muscles do sit-ups primarily exercise? </p>
+        <input class="answer-input2" placeholder="Take A Guess!">
+
+<br>
+
+<h3> 5th Grade Geography </h3>
+    <p class = "question6"> The Pacific Ocean is the largest ocean on Earth. </p>
+         <label>
+        <input type="radio" name="answer4" value="Correct"> True </label>
+        <br>
+        <label>
+         <input type="radio" name="answer4" value="Incorrect"> False </label>
+        <br>
+<h3> 5th Grade Art </h3>
+    <p class = "question7"> Use the color picker below to select a primary color: </p>
+    <input type="color" class="color" value="#ff0000">
+    <br>
+</div>
+
+<button class = "submit"> Submit </button>
+<h3 class="results">
+</h3>
+
+<div class="review-box" id="reviewBox"></div>
+
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+<div class="verdict-banner" id="verdictBanner"></div>
+
+    <script src ="script.js" defer></script>
+    </body>
+</html>

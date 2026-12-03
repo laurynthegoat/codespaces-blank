@@ -1,0 +1,412 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Rock+Salt&display=swap');
+
+:root {
+  --chalkboard-green: #1a4e2a;
+  --wood-brown: #712c1a;
+  --apple-red: #b20905;
+  --gold-yellow: #f9c511;
+  --gameshow-blue: #5a8dd9;
+  --deep-tv-blue: #183a7a;
+  --chalk-white: #ffffff;
+  --soft-chalk: #f6f8f6;
+}
+
+/* Studio TV Background */
+body {
+  background-color: #0e1726;
+  background-image: radial-gradient(circle at center, #1d3557 0%, #0b1320 100%);
+  font-family: 'Rock Salt', cursive;
+  color: var(--soft-chalk);
+  margin: 0;
+  padding: 32px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Outer TV Monitor Bezel + Inner Chalkboard Screen */
+.container {
+  background: radial-gradient(circle at center, #226136 0%, var(--chalkboard-green) 75%, #11351c 100%);
+  border: 14px solid var(--wood-brown);
+  border-radius: 16px;
+  outline: 10px solid #22262e;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.8),
+    0 0 0 14px #495057,
+    inset 0 0 60px rgba(0, 0, 0, 0.65);
+  max-width: 840px;
+  width: 100%;
+  padding: 40px 48px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Main Game Show Title in Bungee */
+.title {
+  font-family: 'Bungee', sans-serif;
+  font-size: 2.35rem;
+  text-align: center;
+  color: var(--chalk-white);
+  text-shadow: 0 4px 0 var(--gameshow-blue), 0 8px 16px rgba(0, 0, 0, 0.65);
+  margin: 10px 0 24px 0;
+  padding-bottom: 18px;
+  border-bottom: 3px dashed rgba(255, 255, 255, 0.35);
+  line-height: 1.25;
+}
+
+/* Game Show Countdown Clock */
+.timer-bar {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(180deg, #1b2838 0%, #0b1320 100%);
+  border: 3px solid var(--gold-yellow);
+  border-radius: 50px;
+  padding: 10px 26px;
+  margin: 0 auto 24px auto;
+  width: fit-content;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  font-family: 'Bungee', sans-serif;
+}
+
+.timer-label {
+  color: var(--chalk-white);
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+#timer {
+  color: var(--gold-yellow);
+  font-size: 1.45rem;
+  text-shadow: 0 0 10px rgba(249, 197, 17, 0.7);
+}
+
+.timer-bar.urgent {
+  border-color: #ff3b30;
+  animation: timerPulse 0.6s infinite alternate;
+}
+
+.timer-bar.urgent #timer {
+  color: #ff4d4d;
+  text-shadow: 0 0 14px rgba(255, 59, 48, 0.9);
+}
+
+@keyframes timerPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* TV Show Glossy Subject Pills */
+.QA h3 {
+  font-family: 'Bungee', sans-serif;
+  font-size: 1.05rem;
+  color: var(--chalk-white);
+  text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(180deg, #e0241e 0%, var(--apple-red) 100%);
+  border: 3px solid var(--chalk-white);
+  border-radius: 50px;
+  padding: 8px 26px;
+  margin: 40px 0 14px 0;
+  display: inline-block;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+  letter-spacing: 1px;
+}
+
+/* Alternate Pill Colors matching the TV Board */
+.QA h3:nth-of-type(2),
+.QA h3:nth-of-type(5) {
+  background: linear-gradient(180deg, #ffd43b 0%, #d49b00 100%);
+  color: #2b1800;
+  text-shadow: none;
+}
+
+.QA h3:nth-of-type(3),
+.QA h3:nth-of-type(6) {
+  background: linear-gradient(180deg, #6ba1f0 0%, #2f65b8 100%);
+}
+
+.QA h3:nth-of-type(7) {
+  background: linear-gradient(180deg, #963d25 0%, var(--wood-brown) 100%);
+}
+
+/* Chalk-Lettered TV Monitor Question Boxes */
+.QA p {
+  font-family: 'Rock Salt', cursive;
+  font-size: 1.12rem;
+  line-height: 1.95;
+  letter-spacing: 0.6px;
+  word-spacing: 3px;
+  background: linear-gradient(180deg, #193773 0%, #0b1936 100%);
+  border: 3px solid var(--gold-yellow);
+  border-radius: 14px;
+  padding: 20px 26px;
+  margin: 0 0 16px 0;
+  color: var(--soft-chalk);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.15), 1px 2px 2px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Chalk-Lettered Answer Bars */
+.QA label {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.85;
+  letter-spacing: 0.5px;
+  word-spacing: 2px;
+  background: linear-gradient(180deg, #254d9c 0%, #132b59 100%);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50px;
+  padding: 10px 24px;
+  margin: 7px 0;
+  min-width: 72%;
+  cursor: pointer;
+  color: var(--soft-chalk);
+  text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.QA label:hover {
+  border-color: var(--gold-yellow);
+  background: linear-gradient(180deg, #3261bd 0%, #1b3b7a 100%);
+  transform: translateX(6px);
+}
+
+/* Lights up the selected answer bar in TV Gold with dark ink for crisp contrast */
+.QA label:has(input:checked) {
+  background: linear-gradient(180deg, #ffe066 0%, var(--gold-yellow) 100%);
+  color: #170f00;
+  text-shadow: none;
+  border-color: var(--chalk-white);
+  box-shadow: 0 0 16px rgba(249, 197, 17, 0.7);
+}
+
+input[type="radio"] {
+  accent-color: var(--apple-red);
+  transform: scale(1.3);
+  margin-right: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Chalk-Lettered Text Inputs */
+.answer-input,
+.answer-input2 {
+  font-family: 'Bungee', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: var(--chalk-white);
+  color: #111111;
+  border: 3px solid var(--gold-yellow);
+  border-radius: 50px;
+  padding: 12px 24px;
+  width: 100%;
+  max-width: 360px;
+  outline: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+}
+
+.answer-input:focus,
+.answer-input2:focus {
+  border-color: var(--gameshow-blue);
+  box-shadow: 0 0 14px rgba(90, 141, 217, 0.85);
+}
+
+/* Color Picker */
+input[type="color"].color {
+  width: 90px;
+  height: 50px;
+  border: 3px solid var(--gold-yellow);
+  border-radius: 50px;
+  background: #10254d;
+  cursor: pointer;
+  padding: 4px 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Game Show Lock-In Submit Button */
+.submit {
+  display: block;
+  margin: 44px auto 16px auto;
+  font-family: 'Bungee', sans-serif;
+  font-size: 1.5rem;
+  background: linear-gradient(180deg, #ffe066 0%, var(--gold-yellow) 100%);
+  color: var(--wood-brown);
+  border: 4px solid var(--chalk-white);
+  border-radius: 50px;
+  padding: 14px 48px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--apple-red), 0 10px 22px rgba(0, 0, 0, 0.55);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.submit:hover {
+  filter: brightness(1.06);
+}
+
+.submit:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--apple-red), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Final Score Display */
+.results {
+  display: block;
+  text-align: center;
+  font-family: 'Bungee', sans-serif;
+  font-size: 1.85rem;
+  color: var(--gold-yellow);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
+  margin-top: 22px;
+  min-height: 40px;
+}
+
+/* Game Show Countdown Clock */
+.timer-bar {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(180deg, #1b2838 0%, #0b1320 100%);
+  border: 3px solid var(--gold-yellow);
+  border-radius: 50px;
+  padding: 10px 26px;
+  margin: 0 auto 24px auto;
+  width: fit-content;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  font-family: 'Bungee', sans-serif;
+}
+
+.timer-label {
+  color: var(--chalk-white);
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+#timer {
+  color: var(--gold-yellow);
+  font-size: 1.45rem;
+  text-shadow: 0 0 10px rgba(249, 197, 17, 0.7);
+}
+
+/* Urgent last 15 seconds pulse */
+.timer-bar.urgent {
+  border-color: #ff3b30;
+  animation: timerPulse 0.6s infinite alternate;
+}
+.timer-bar.urgent #timer {
+  color: #ff4d4d;
+  text-shadow: 0 0 14px rgba(255, 59, 48, 0.9);
+}
+
+@keyframes timerPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* Wrong Answer Breakdown Box */
+.review-box {
+  margin-top: 24px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-card {
+  background: rgba(11, 19, 32, 0.88);
+  border-left: 6px solid #ff4d4d;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.review-card.correct-card {
+  border-left-color: #2ecc71;
+}
+
+.review-card .correct-ans {
+  color: #2ecc71;
+  display: block;
+  margin-top: 4px;
+}
+
+.review-card .wrong-ans {
+  color: #ff6b6b;
+}
+
+/* Visual Effect: Smarter Than a 5th Grader (Gold Spotlight + Confetti) */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.container.winner-glow {
+  border-color: var(--gold-yellow);
+  box-shadow:
+    0 0 40px rgba(249, 197, 17, 0.85),
+    0 0 90px rgba(249, 197, 17, 0.45),
+    inset 0 0 60px rgba(249, 197, 17, 0.25);
+  animation: winnerBounce 0.7s ease;
+}
+
+@keyframes winnerBounce {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.02); }
+}
+
+/* Visual Effect: NOT Smarter Than a 5th Grader (Red Buzzer Shake + "Flunked" Stamp) */
+.container.loser-shake {
+  border-color: var(--apple-red);
+  box-shadow: 0 0 45px rgba(224, 36, 30, 0.85);
+  animation: buzzerShake 0.55s ease;
+}
+
+@keyframes buzzerShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-14px); }
+  40% { transform: translateX(14px); }
+  60% { transform: translateX(-10px); }
+  80% { transform: translateX(10px); }
+}
+
+.verdict-banner {
+  text-align: center;
+  font-family: 'Bungee', sans-serif;
+  font-size: 1.20rem;
+  line-height: 1.2;
+  letter-spacing: 1.5px;
+  margin-top: 20px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  display: none;
+  max-width: 100%;
+}
+
+.verdict-banner.win {
+  display: block;
+  background: linear-gradient(180deg, #ffe066 0%, var(--gold-yellow) 100%);
+  color: #170f00;
+  box-shadow: 0 0 24px rgba(249, 197, 17, 0.8);
+}
+
+.verdict-banner.lose {
+  display: block;
+  background: linear-gradient(180deg, #e0241e 0%, var(--apple-red) 100%);
+  color: var(--chalk-white);
+  border: 3px dashed var(--chalk-white);
+  transform: rotate(-1.5deg);
+}
