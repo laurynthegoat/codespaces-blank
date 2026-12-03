@@ -309,7 +309,7 @@ function gradeQuiz(timedOut = false) {
     })
     .join("");
 
-  verdictBanner.scrollIntoView({ behavior: "smooth" });
+results.scrollIntoView({ behavior: "smooth" });
 }
 
 submit.addEventListener("click", () => gradeQuiz(false));
